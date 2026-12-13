@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EMBER ATLAS — Twelve Districts of the Ashen Maze</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="brand"><h1>EMBER ATLAS</h1><p>Twelve Districts of the Ashen Maze</p></div>
+  <div class="district"><h2 id="districtName">District I · Cinder Gate</h2><p id="objective">Chart the ash</p></div>
+  <div class="hud">
+    <div class="hudbox"><span>TIME</span><strong id="hudTime">0:00</strong></div>
+    <div class="hudbox"><span>MOVES</span><strong id="hudMoves">0</strong></div>
+    <div class="hudbox"><span>SCORE</span><strong id="hudScore" class="teal">0</strong></div>
+  </div>
+</header>
+<main>
+  <section id="boardWrap">
+    <canvas id="board" width="880" height="640"></canvas>
+    <div id="danger" class="hidden">⚠ INK WARDEN HAS YOUR SCENT — RUN!</div>
+    <div id="toast" class="hidden"></div>
+    <div id="overlay" class="hidden"></div>
+  </section>
+  <aside>
+    <section class="panel chartPanel">
+      <div class="panelHead"><h3>THE ATLAS CHART</h3><span id="chartPct">0% charted</span></div>
+      <canvas id="chart" width="336" height="196"></canvas>
+      <p class="note">Ember ink fills the chart where your lantern has been.</p>
+    </section>
+    <section class="panel">
+      <div class="panelHead"><h3>THE EXPEDITION</h3><span id="parLine">par —</span></div>
+      <div class="oilRow"><span>Lantern oil</span><div class="bar"><div id="oilFill"></div></div><span id="oilNum">100</span></div>
+      <ul id="stats"></ul>
+      <p id="breakdown"></p>
+      <p id="featsLine"></p>
+      <div id="message"></div>
+      <div class="selectors">
+        <div><span>Difficulty</span><div id="diffBtns"></div></div>
+        <div><span>Algorithm</span><div id="algoBtns"></div></div>
+      </div>
+      <p class="keys">WASD / arrows step · click a neighbouring cell<br>
+      H hint (−8 oil) · F feats · U upgrades · Space strike boss · P pause · R restart · M mute · N next district</p>
+      <div class="buttons">
+        <button id="btnHint">Hint</button><button id="btnFeats">Feats</button>
+        <button id="btnUpgrades">Upgrades</button><button id="btnRestart">Restart</button>
+        <button id="btnNext">Next district</button>
+      </div>
+      <div class="buttons modes">
+        <button id="btnDaily">Daily seed</button><button id="btnEndless">Endless</button><button id="btnCampaign">Campaign</button>
+      </div>
+    </section>
+  </aside>
+</main>
+<script type="module" src="js/game.js"></script>
+</body>
+</html>
